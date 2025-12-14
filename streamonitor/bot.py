@@ -12,7 +12,7 @@ import requests.cookies
 
 from streamonitor.enums import Status
 import streamonitor.log as log
-from parameters import DOWNLOADS_DIR, DEBUG, WANTED_RESOLUTION, WANTED_RESOLUTION_PREFERENCE, CONTAINER, HTTP_USER_AGENT
+from parameters import DOWNLOADS_DIR, DEBUG, WANTED_RESOLUTION, WANTED_RESOLUTION_PREFERENCE, CONTAINER, HTTP_USER_AGENT, RESTART_INTERVAL
 from streamonitor.downloaders.ffmpeg import getVideoFfmpeg
 from streamonitor.models import VideoData
 
@@ -200,7 +200,7 @@ class Bot(Thread):
                             self.log('Started downloading show')
                             self.recording = True
                             file = self.genOutFilename()
-                            ret = self.getVideo(self, video_url, file)
+                            ret = self.getVideo(self, video_url, file, timeout=RESTART_INTERVAL)
                             if not ret:
                                 self.sc = Status.ERROR
                                 self.log(self.status())

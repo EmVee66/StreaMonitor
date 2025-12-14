@@ -8,7 +8,7 @@ from threading import Thread
 from parameters import DEBUG, SEGMENT_TIME, CONTAINER, FFMPEG_PATH, FFMPEG_READRATE
 
 
-def getVideoFfmpeg(self, url, filename):
+def getVideoFfmpeg(self, url, filename, timeout=None):
     cmd = [
         FFMPEG_PATH,
         '-user_agent', self.headers['User-Agent']
@@ -84,10 +84,19 @@ def getVideoFfmpeg(self, url, filename):
                 error = True
                 return
 
+        import time
+        start_time = time.time()
+        
         while process.poll() is None:
             if stopping.stop:
                 process.communicate(b'q')
                 break
+            
+            if timeout and (time.time() - start_time > timeout):
+                self.logger.info(f"Restarting recording after {timeout} seconds")
+                process.communicate(b'q')
+                break
+
             try:
                 process.wait(1)
             except subprocess.TimeoutExpired:

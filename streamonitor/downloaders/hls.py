@@ -23,7 +23,7 @@ if not _http_lib:
     raise ImportError("Please install requests or pycurl package to proceed")
 
 
-def getVideoNativeHLS(self, url, filename, m3u_processor=None):
+def getVideoNativeHLS(self, url, filename, m3u_processor=None, timeout=None):
     self.stopDownloadFlag = False
     error = False
     tmpfilename = filename[:-len('.' + CONTAINER)] + '.tmp.ts'
@@ -32,9 +32,17 @@ def getVideoNativeHLS(self, url, filename, m3u_processor=None):
     def execute():
         nonlocal error
         downloaded_list = []
+        
+        import time
+        start_time = time.time()
+        
         with open(tmpfilename, 'wb') as outfile:
             did_download = False
             while not self.stopDownloadFlag:
+                if timeout and (time.time() - start_time > timeout):
+                    self.stopDownloadFlag = True
+                    break
+
                 r = session.get(url, headers=self.headers, cookies=self.cookies)
                 content = r.content.decode("utf-8")
                 if m3u_processor:

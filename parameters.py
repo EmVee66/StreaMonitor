@@ -55,6 +55,11 @@ FFMPEG_READRATE = env.int("STRMNTR_FFMPEG_READRATE", 1.3)
 # SEGMENT_TIME = '1:00:00'
 SEGMENT_TIME = env.str("STRMNTR_SEGMENT_TIME", None)
 
+# Set the restart interval in seconds.
+# The recording will automatically restart after this duration.
+# Default is 30 minutes (1800 seconds).
+RESTART_INTERVAL = env.int("STRMNTR_RESTART_INTERVAL", 1800)
+
 # HTTP Manager configuration
 
 # Bind address for the web server

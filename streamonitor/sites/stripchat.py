@@ -47,7 +47,7 @@ class StripChat(RoomIdBot):
         super().__init__(username, room_id)
         self._id = None
         self.vr = False
-        self.getVideo = lambda _, url, filename: getVideoNativeHLS(self, url, filename, StripChat.m3u_decoder)
+        self.getVideo = lambda _, url, filename, **kwargs: getVideoNativeHLS(self, url, filename, StripChat.m3u_decoder, **kwargs)
 
     @classmethod
     def getInitialData(cls):
