@@ -19,6 +19,6 @@ RUN pip3 install -r requirements.txt
 COPY *.py ./
 COPY streamonitor ./streamonitor
 
-EXPOSE 5000
+EXPOSE 5010
 CMD [ "python3", "Downloader.py"]
 

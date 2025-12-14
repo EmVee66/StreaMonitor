@@ -1,1 +1,17 @@
-[]
+[
+    {
+        "site": "MyFreeCams",
+        "username": "bemyfriends",
+        "running": true
+    },
+    {
+        "site": "CamSoda",
+        "username": "moireharbold",
+        "running": true
+    },
+    {
+        "site": "CamSoda",
+        "username": "MoireHarbold",
+        "running": true
+    }
+]

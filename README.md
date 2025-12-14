@@ -86,7 +86,7 @@ python3 Controller.py status
 
 #### Web interface
 
-You can access the web interface on port 5000. 
+You can access the web interface on port 5010. 
 If set password in parameters.py username is admin, password admin, empty password is also allowed.
 When you set the WEBSERVER_HOST it is also accesible to from other computers in the network
 
