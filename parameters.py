@@ -53,7 +53,7 @@ FFMPEG_READRATE = env.int("STRMNTR_FFMPEG_READRATE", 1.3)
 # Example:
 # 1 hour
 # SEGMENT_TIME = '1:00:00'
-SEGMENT_TIME = env.str("STRMNTR_SEGMENT_TIME", 300)
+SEGMENT_TIME = env.str("STRMNTR_SEGMENT_TIME", 900)
 
 # Set the restart interval in seconds.
 # The recording will automatically restart after this duration.
