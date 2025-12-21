@@ -26,6 +26,7 @@ services:
       # set refresh frequency on list page
       #STRMNTR_LIST_FREQ: "30"
       STRMNTR_PORT: 5010
+      STRMNTR_MIN_FREE_SPACE: 1
     volumes:
       - ./downloads:/app/downloads
       - ./config.json:/app/config.json
@@ -34,6 +35,4 @@ services:
       - /etc/localtime:/etc/localtime:ro
     ports:
       - '5010:5010'
-    dns:
-      - 8.8.8.8
-      - 1.1.1.1
+
